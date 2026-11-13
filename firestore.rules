@@ -1,0 +1,258 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helpers
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'ramya760992@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // -------------------------------------------------------------------------
+    function isValidCategory(cat) {
+      return cat is string
+        && cat.size() <= 60
+        && cat in [
+          'Serums & Oils',
+          'Cleansers',
+          'Moisturizers & Creams',
+          'Makeup & Lips',
+          'Toners & Essences',
+          'Fragrance & Body'
+        ];
+    }
+
+    function isValidBadge(badge) {
+      return badge is string
+        && badge.size() <= 40
+        && badge in [
+          'Bestseller',
+          'Award Winner',
+          'Organic',
+          'Limited Batch',
+          'New'
+        ];
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+          'id',
+          'name',
+          'brand',
+          'category',
+          'price',
+          'rating',
+          'reviewCount',
+          'image',
+          'volumeOrSize',
+          'shortDescription',
+          'fullDescription',
+          'keyIngredients',
+          'skinType',
+          'features',
+          'inStock',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'name',
+          'brand',
+          'category',
+          'price',
+          'originalPrice',
+          'rating',
+          'reviewCount',
+          'image',
+          'badge',
+          'volumeOrSize',
+          'shortDescription',
+          'fullDescription',
+          'keyIngredients',
+          'skinType',
+          'features',
+          'inStock',
+          'createdBy',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.brand is string && data.brand.size() >= 2 && data.brand.size() <= 60
+        && isValidCategory(data.category)
+        && (data.price is int || data.price is float) && data.price > 0 && data.price <= 10000
+        && (!('originalPrice' in data) || ((data.originalPrice is int || data.originalPrice is float) && data.originalPrice > 0 && data.originalPrice <= 10000))
+        && (data.rating is int || data.rating is float) && data.rating >= 0 && data.rating <= 5
+        && (data.reviewCount is int || data.reviewCount is float) && data.reviewCount >= 0 && data.reviewCount <= 1000000
+        && data.image is string && data.image.size() >= 1 && data.image.size() <= 500
+        && (!('badge' in data) || isValidBadge(data.badge))
+        && data.volumeOrSize is string && data.volumeOrSize.size() >= 1 && data.volumeOrSize.size() <= 60
+        && data.shortDescription is string && data.shortDescription.size() >= 5 && data.shortDescription.size() <= 300
+        && data.fullDescription is string && data.fullDescription.size() >= 5 && data.fullDescription.size() <= 1500
+        && data.keyIngredients is list && data.keyIngredients.size() <= 12 && (data.keyIngredients.size() == 0 || (data.keyIngredients[0] is string && data.keyIngredients[0].size() <= 80))
+        && data.skinType is string && data.skinType.size() >= 2 && data.skinType.size() <= 150
+        && data.features is list && data.features.size() <= 10 && (data.features.size() == 0 || (data.features[0] is string && data.features[0].size() <= 80))
+        && data.inStock is bool
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFavorite(data) {
+      return data.keys().hasAll(['userId', 'productId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'productId', 'createdAt'])
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
+        && isValidId(data.productId)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStoreConfig(data) {
+      return data.keys().hasAll(['seeded', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['seeded', 'updatedBy', 'updatedAt'])
+        && data.seeded is bool
+        && isValidId(data.updatedBy)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // Public cosmetic product catalog; writes strictly restricted to verified admins
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+
+      allow create: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == productId
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == existing().id
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'brand',
+          'category',
+          'price',
+          'originalPrice',
+          'rating',
+          'reviewCount',
+          'image',
+          'badge',
+          'volumeOrSize',
+          'shortDescription',
+          'fullDescription',
+          'keyIngredients',
+          'skinType',
+          'features',
+          'inStock',
+          'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // Per-user saved favorites; strictly isolated to owner
+    match /users/{userId}/favorites/{productId} {
+      allow get: if isVerified()
+        && isValidId(userId)
+        && isValidId(productId)
+        && request.auth.uid == userId;
+
+      allow list: if isVerified()
+        && request.auth.uid == userId
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isValidId(productId)
+        && request.auth.uid == userId
+        && isValidFavorite(incoming())
+        && incoming().userId == userId
+        && incoming().productId == productId
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/products/$(productId));
+
+      allow update: if false;
+
+      allow delete: if isVerified()
+        && isValidId(userId)
+        && isValidId(productId)
+        && request.auth.uid == userId;
+    }
+
+    // Store catalog initialization state
+    match /storeConfig/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && isValidId(configId)
+        && isValidStoreConfig(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(configId)
+        && isValidStoreConfig(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'seeded',
+          'updatedBy',
+          'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // Admin lookup records (read-only by self or verified admins; no client writes)
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}

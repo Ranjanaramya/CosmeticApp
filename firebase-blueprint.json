@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Cosmetic or skincare product listed in the storefront catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Document identifier matching the Firestore document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display title of the cosmetic product.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "brand": {
+          "type": "string",
+          "description": "Brand name associated with the product.",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "description": "Catalog category for filtering.",
+          "enum": [
+            "Serums & Oils",
+            "Cleansers",
+            "Moisturizers & Creams",
+            "Makeup & Lips",
+            "Toners & Essences",
+            "Fragrance & Body"
+          ],
+          "maxLength": 60
+        },
+        "price": {
+          "type": "number",
+          "description": "Current selling price in USD."
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Optional compare-at original price in USD."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Average customer rating between 0 and 5."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Total number of customer reviews."
+        },
+        "image": {
+          "type": "string",
+          "description": "Local asset path or HTTPS image URL.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "badge": {
+          "type": "string",
+          "description": "Optional editorial label shown on the product card.",
+          "enum": [
+            "Bestseller",
+            "Award Winner",
+            "Organic",
+            "Limited Batch",
+            "New"
+          ],
+          "maxLength": 40
+        },
+        "volumeOrSize": {
+          "type": "string",
+          "description": "Net weight or volume specification.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "Concise summary shown on catalog cards.",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "fullDescription": {
+          "type": "string",
+          "description": "Detailed formulation description shown in quick view.",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "keyIngredients": {
+          "type": "array",
+          "description": "Bounded list of up to 12 botanical active ingredients."
+        },
+        "skinType": {
+          "type": "string",
+          "description": "Recommended skin or lip suitability.",
+          "minLength": 2,
+          "maxLength": 150
+        },
+        "features": {
+          "type": "array",
+          "description": "Bounded list of up to 10 formulation highlights."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Availability flag for the storefront catalog."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the verified admin who created the product.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the product was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "category",
+        "price",
+        "rating",
+        "reviewCount",
+        "image",
+        "volumeOrSize",
+        "shortDescription",
+        "fullDescription",
+        "keyIngredients",
+        "skinType",
+        "features",
+        "inStock",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "A user's saved favorite cosmetic product reference.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID matching the parent users document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Referenced product document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the item was saved."
+        }
+      },
+      "required": [
+        "userId",
+        "productId",
+        "createdAt"
+      ]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Catalog initialization metadata managed by admins.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean",
+          "description": "Indicates whether the initial catalog has been seeded."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the admin who updated catalog config.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last config update."
+        }
+      },
+      "required": [
+        "seeded",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted administrator grant document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address.",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator role identifier.",
+          "enum": ["admin"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin grant was recorded."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "role",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Product"
+      },
+      "description": "Public cosmetic product catalog; admin-only writes."
+    },
+    "/users/{userId}/favorites/{productId}": {
+      "schema": {
+        "$ref": "#/entities/Favorite"
+      },
+      "description": "Per-user saved favorite products; strictly owner-only access."
+    },
+    "/storeConfig/{configId}": {
+      "schema": {
+        "$ref": "#/entities/StoreConfig"
+      },
+      "description": "Store initialization state; readable by all, writable only by admins."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Trusted administrator lookup records."
+    }
+  }
+}
