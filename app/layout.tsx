@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>
-      <body className="font-sans-clean bg-[#FAF9F5] text-[#1A1816] min-h-screen antialiased selection:bg-[#E5DFD5] selection:text-[#1A1816]" suppressHydrationWarning>
+      <body className="font-sans-clean bg-[#120E11] text-[#F3EDF1] min-h-screen antialiased selection:bg-pink-500/30 selection:text-pink-200" suppressHydrationWarning>
         {children}
       </body>
     </html>

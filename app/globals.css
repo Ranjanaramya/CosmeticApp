@@ -15,24 +15,24 @@
   font-family: var(--font-sans);
 }
 
-/* Custom smooth luxury touches */
+/* Custom smooth slider thumb with rose accent */
 input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #1A1816;
+  background: #FB7185;
   cursor: pointer;
-  border: 2px solid #FAF9F5;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  border: 2px solid #1A1518;
+  box-shadow: 0 1px 3px rgba(251,113,133,0.4);
 }
 
 input[type="range"]::-moz-range-thumb {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #1A1816;
+  background: #FB7185;
   cursor: pointer;
-  border: 2px solid #FAF9F5;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  border: 2px solid #1A1518;
+  box-shadow: 0 1px 3px rgba(251,113,133,0.4);
 }
