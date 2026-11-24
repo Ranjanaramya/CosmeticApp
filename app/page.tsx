@@ -25,6 +25,7 @@ import {
   Database,
   Menu,
 } from 'lucide-react';
+import { BeautyBot } from '@/components/BeautyBot';
 import { CATEGORIES, BRANDS } from '@/data/products';
 import {
   ALLOWED_BADGES,
@@ -1080,6 +1081,7 @@ function SkinoraApp() {
         </div>
       </footer>
 
+      <BeautyBot />
     </div>
   );
 }
