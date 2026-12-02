@@ -39,22 +39,25 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const { user, authReady } = useFirebaseAuth();
   const { products, isFirestoreSynced } = useProducts();
 
-  const [localFavorites, setLocalFavorites] = useState<string[]>(() => {
-    if (typeof window !== 'undefined') {
+  const [localFavorites, setLocalFavorites] = useState<string[]>(['prod-01', 'prod-03']);
+
+  // Load from localStorage on mount after initial hydration
+  useEffect(() => {
+    const timer = setTimeout(() => {
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed)) {
-            return parsed;
+            setLocalFavorites(parsed);
           }
         }
       } catch {
         // fallback
       }
-    }
-    return ['prod-01', 'prod-03'];
-  });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const [cloudFavorites, setCloudFavorites] = useState<string[] | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);

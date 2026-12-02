@@ -26,6 +26,7 @@ import {
   Menu,
 } from 'lucide-react';
 import { BeautyBot } from '@/components/BeautyBot';
+import { SkinScanModal } from '@/components/SkinScanModal';
 import { CATEGORIES, BRANDS } from '@/data/products';
 import {
   ALLOWED_BADGES,
@@ -54,6 +55,7 @@ function SkinoraApp() {
 
   const [activeView, setActiveView] = useState<SpaView>('catalog');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isSkinScanOpen, setIsSkinScanOpen] = useState(false);
 
   // Catalog Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -352,9 +354,7 @@ function SkinoraApp() {
                     <div className="flex flex-wrap items-center gap-4 pt-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => setIsSkinScanOpen(true)}
                         className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider hover:bg-pink-500 transition-all shadow-lg shadow-pink-600/30"
                       >
                         <span>Scan My Skin</span>
@@ -1081,6 +1081,12 @@ function SkinoraApp() {
         </div>
       </footer>
 
+      <SkinScanModal
+        isOpen={isSkinScanOpen}
+        onClose={() => setIsSkinScanOpen(false)}
+        products={products}
+        onSelectProduct={(p) => setSelectedProduct(p)}
+      />
       <BeautyBot />
     </div>
   );

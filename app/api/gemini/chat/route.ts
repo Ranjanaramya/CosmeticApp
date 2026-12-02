@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const lastMessage = messages[messages.length - 1].content;
 
     const chat = ai.chats.create({
-      model: 'gemini-4-hydrogen',
+      model: 'gemini-3.5-flash-lite',
       history: formattedHistory,
       config: {
         systemInstruction: SKINORA_SYSTEM_INSTRUCTION,
