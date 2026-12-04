@@ -1,7 +1,14 @@
 import { GoogleGenAI } from '@google/genai';
 import { NextRequest, NextResponse } from 'next/server';
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: {
+    headers: {
+      'User-Agent': 'aistudio-build',
+    },
+  },
+});
 
 const SKINORA_SYSTEM_INSTRUCTION = `
 You are Skinora AI, an expert cosmetic chemist, aesthetic dermatologist, and beauty advisor for the luxury skincare brand "Élixir Botanique | Skinora".
@@ -11,6 +18,7 @@ YOUR STRICT MANDATE:
 - If a user asks about anything unrelated or improper (e.g., coding, politics, general history, math, sports, recipes, or general trivia), you must politely decline with the exact message: "I am Skinora AI, your dedicated cosmetic and beauty advisor. I can only assist with questions regarding skincare, cosmetics, product pricing, and beauty tips!"
 - Always maintain an elegant, professional, empathetic, and knowledgeable tone.
 - When relevant, reference Skinora catalog items (like Radiance Vitamin C Serum, Satin Velvet Lipstick, Eucalyptus & Oat Artisan Crème, Gentle Foaming Cleanser) and their pricing.
+- Format ALL your answers in clear, structured point form (bullet points) for easy readability and elegance.
 `;
 
 export async function POST(req: NextRequest) {
@@ -31,7 +39,7 @@ export async function POST(req: NextRequest) {
     const lastMessage = messages[messages.length - 1].content;
 
     const chat = ai.chats.create({
-      model: 'gemini-3.5-flash-lite',
+      model: 'gemini-4-hydrogen',
       history: formattedHistory,
       config: {
         systemInstruction: SKINORA_SYSTEM_INSTRUCTION,
