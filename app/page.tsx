@@ -1016,14 +1016,63 @@ function SkinoraApp() {
 
           {/* CONTACT VIEW */}
           {activeView === 'contact' && (
-            <motion.div key="contact" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 mx-auto max-w-5xl px-4 py-16 text-center space-y-6">
-              <h1 className="font-serif-luxury text-4xl text-white">Concierge Support</h1>
-              <p className="text-white/70 max-w-xl mx-auto text-sm leading-relaxed">
-                Have questions about your skin scan or bespoke formulation? Our aesthetic dermatologists are available 24/7.
-              </p>
-              <button type="button" onClick={() => navigateTo('catalog')} className="px-6 py-3 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider shadow-sm">
-                Return to Shop
-              </button>
+            <motion.div key="contact" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex-1 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+              <div className="text-center space-y-4 max-w-2xl mx-auto">
+                <h1 className="font-serif-luxury text-4xl sm:text-5xl text-white">Concierge & Client Care</h1>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Have questions about your bespoke skin analysis, botanical formulations, or order status? Our aesthetic dermatologists and client concierges are available around the clock.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 text-center space-y-3 shadow-sm">
+                  <div className="w-12 h-12 rounded-full bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 mx-auto">
+                    <span className="text-xl font-serif">@</span>
+                  </div>
+                  <h3 className="font-serif-luxury text-lg text-white font-medium">Email Support</h3>
+                  <p className="text-xs text-white/60">Dedicated assistance for orders & skin routines</p>
+                  <p className="text-xs font-semibold text-pink-300 pt-1">concierge@elixirbotanique.com</p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 text-center space-y-3 shadow-sm">
+                  <div className="w-12 h-12 rounded-full bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 mx-auto">
+                    <span className="text-lg font-serif">☎</span>
+                  </div>
+                  <h3 className="font-serif-luxury text-lg text-white font-medium">Telephone Care</h3>
+                  <p className="text-xs text-white/60">Toll-free expert botanical consultation</p>
+                  <p className="text-xs font-semibold text-pink-300 pt-1">+1 (800) 555-SKIN / +1 (800) 555-7546</p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 text-center space-y-3 shadow-sm">
+                  <div className="w-12 h-12 rounded-full bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 mx-auto">
+                    <span className="text-lg font-serif">⚲</span>
+                  </div>
+                  <h3 className="font-serif-luxury text-lg text-white font-medium">Apothecary Flagship</h3>
+                  <p className="text-xs text-white/60">Visit our climate-controlled formulation lab</p>
+                  <p className="text-xs font-semibold text-pink-300 pt-1">450 Boulevard Saint-Germain, Paris</p>
+                </div>
+              </div>
+
+              <div className="max-w-xl mx-auto p-8 rounded-3xl bg-white/5 border border-white/10 shadow-xl space-y-6">
+                <h3 className="font-serif-luxury text-2xl text-white text-center">Send a Direct Inquiry</h3>
+                <form onSubmit={(e) => { e.preventDefault(); alert('Thank you! Your message has been sent to the Skinora Concierge team.'); }} className="space-y-4">
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Full Name</label>
+                    <input type="text" required placeholder="Lady Elizabeth" className="w-full px-4 py-3 bg-white/5 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-pink-500" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Email Address</label>
+                    <input type="email" required placeholder="elizabeth@luxury.com" className="w-full px-4 py-3 bg-white/5 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-pink-500" />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Inquiry Details or Skin Query</label>
+                    <textarea rows={4} required placeholder="Tell us about your skincare goals or order..." className="w-full px-4 py-3 bg-white/5 border border-white/15 rounded-xl text-xs text-white placeholder-white/30 focus:outline-none focus:border-pink-500 resize-none" />
+                  </div>
+                  <button type="submit" className="w-full py-3.5 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider hover:bg-pink-500 transition-colors shadow-lg">
+                    Transmit Message
+                  </button>
+                </form>
+              </div>
             </motion.div>
           )}
 
