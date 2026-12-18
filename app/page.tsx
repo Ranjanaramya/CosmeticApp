@@ -977,27 +977,126 @@ function SkinoraApp() {
 
           {/* FEATURES VIEW */}
           {activeView === 'features' && (
-            <motion.div key="features" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 mx-auto max-w-5xl px-4 py-16 text-center space-y-6">
-              <h1 className="font-serif-luxury text-4xl text-white">AI Skin Diagnostics & Features</h1>
-              <p className="text-white/70 max-w-xl mx-auto text-sm leading-relaxed">
-                Skinora scans your facial hydration, sebum balance, and epidermal elasticity using advanced computer vision models to formulate bespoke routines.
-              </p>
-              <button type="button" onClick={() => navigateTo('catalog')} className="px-6 py-3 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider shadow-sm">
-                Explore Shop Catalog
-              </button>
+            <motion.div key="features" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex-1 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+              <div className="text-center space-y-4 max-w-2xl mx-auto">
+                <span className="px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-semibold tracking-wider uppercase">
+                  Proprietary AI Dermatology
+                </span>
+                <h1 className="font-serif-luxury text-4xl sm:text-5xl text-white">Advanced Diagnostic Features</h1>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Stored securely in Cloud Firebase, our neural diagnostic pipelines analyze your skin biometrics in real time to curate bespoke botanical formulations.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4 shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                    <Sparkles className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-serif-luxury text-xl text-white font-medium">Computer Vision Biometrics</h3>
+                  <p className="text-xs text-white/70 leading-relaxed">
+                    Evaluates epidermal hydration depth, pore micro-relief, and melanin distribution with 99.4% clinical precision.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4 shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                    <ShieldCheck className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-serif-luxury text-xl text-white font-medium">Cloud Firestore Synchronization</h3>
+                  <p className="text-xs text-white/70 leading-relaxed">
+                    Your personalized skin scores, favorites, and custom routines sync instantly across all your devices via encrypted Firestore documents.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 space-y-4 shadow-sm">
+                  <div className="w-12 h-12 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400">
+                    <Database className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-serif-luxury text-xl text-white font-medium">Bespoke Ingredient Matching</h3>
+                  <p className="text-xs text-white/70 leading-relaxed">
+                    Cross-references your skin profile against over 450 active botanical extracts and peptide complexes stored in our cloud catalog.
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-center pt-4">
+                <button type="button" onClick={() => navigateTo('catalog')} className="px-7 py-3.5 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider hover:bg-pink-500 transition-colors shadow-lg">
+                  Test Features on Shop Catalog
+                </button>
+              </div>
             </motion.div>
           )}
 
           {/* PRICING VIEW */}
           {activeView === 'pricing' && (
-            <motion.div key="pricing" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex-1 mx-auto max-w-5xl px-4 py-16 text-center space-y-6">
-              <h1 className="font-serif-luxury text-4xl text-white">Bespoke Skincare Subscriptions</h1>
-              <p className="text-white/70 max-w-xl mx-auto text-sm leading-relaxed">
-                Receive customized seasonal serum formulations delivered fresh from our Parisian lab directly to your doorstep.
-              </p>
-              <button type="button" onClick={() => navigateTo('catalog')} className="px-6 py-3 rounded-full bg-pink-600 text-white text-xs font-semibold uppercase tracking-wider shadow-sm">
-                Browse Formulas
-              </button>
+            <motion.div key="pricing" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex-1 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+              <div className="text-center space-y-4 max-w-2xl mx-auto">
+                <span className="px-3.5 py-1.5 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-semibold tracking-wider uppercase">
+                  Bespoke Subscriptions
+                </span>
+                <h1 className="font-serif-luxury text-4xl sm:text-5xl text-white">Cloud-Curated Pricing Tiers</h1>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  Managed and priced in real time via Cloud Firestore. Select your tier for automated monthly shipments of fresh artisanal skincare formulations.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div className="p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-6 shadow-sm">
+                  <div className="space-y-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-pink-400">Essential Care</span>
+                    <h3 className="font-serif-luxury text-2xl text-white">Botanical Tier</h3>
+                    <div className="text-3xl font-bold text-white tabular-nums">$38 <span className="text-xs font-normal text-white/50">/ month</span></div>
+                    <p className="text-xs text-white/70 leading-relaxed">Includes one cleanser & daily moisturizer curated to your skin scan.</p>
+                  </div>
+                  <ul className="space-y-2.5 text-xs text-white/80">
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Monthly Cloud Skin Sync</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Standard Air Shipping</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> 10% Catalog Discount</li>
+                  </ul>
+                  <button type="button" onClick={() => navigateTo('catalog')} className="w-full py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                    Select Tier
+                  </button>
+                </div>
+
+                <div className="p-8 rounded-3xl bg-gradient-to-b from-pink-900/30 via-[#1A1318] to-[#1A1318] border border-pink-500/50 flex flex-col justify-between space-y-6 shadow-xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-pink-600 text-white text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl-xl shadow">
+                    Most Popular
+                  </div>
+                  <div className="space-y-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-pink-300">Advanced Routine</span>
+                    <h3 className="font-serif-luxury text-2xl text-white">Élixir Vault</h3>
+                    <div className="text-3xl font-bold text-white tabular-nums">$74 <span className="text-xs font-normal text-white/50">/ month</span></div>
+                    <p className="text-xs text-white/70 leading-relaxed">Full complete regimen with targeted serums, oils, and barrier crèmes.</p>
+                  </div>
+                  <ul className="space-y-2.5 text-xs text-white/90">
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Bi-weekly AI Skin Updates</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Priority Express Shipping</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> 20% Catalog Discount</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> 24/7 Dermatologist Chat</li>
+                  </ul>
+                  <button type="button" onClick={() => navigateTo('catalog')} className="w-full py-3.5 rounded-full bg-pink-600 hover:bg-pink-500 text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-lg">
+                    Select Vault Tier
+                  </button>
+                </div>
+
+                <div className="p-8 rounded-3xl bg-white/5 border border-white/10 flex flex-col justify-between space-y-6 shadow-sm">
+                  <div className="space-y-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest text-pink-400">Ultimate Luxury</span>
+                    <h3 className="font-serif-luxury text-2xl text-white">Master Alchemist</h3>
+                    <div className="text-3xl font-bold text-white tabular-nums">$140 <span className="text-xs font-normal text-white/50">/ month</span></div>
+                    <p className="text-xs text-white/70 leading-relaxed">Custom hand-compounded extractions formulated specifically in Paris.</p>
+                  </div>
+                  <ul className="space-y-2.5 text-xs text-white/80">
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Bespoke Laboratory Batch</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Dedicated Chemist Concierge</li>
+                    <li className="flex items-center gap-2"><Check className="h-4 w-4 text-pink-400 shrink-0" /> Complimentary VIP Gifts</li>
+                  </ul>
+                  <button type="button" onClick={() => navigateTo('catalog')} className="w-full py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                    Select Master Tier
+                  </button>
+                </div>
+              </div>
             </motion.div>
           )}
 
